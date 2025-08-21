@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Howest Rail — Ticket kopen</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Howest Rail — Ticket kopen</h1>
+
+      <nav id="progress">
+        <ol>
+          <li data-step="1" class="active">1. Persoonlijk</li>
+          <li data-step="2">2. Bestemming & datum</li>
+          <li data-step="3">3. Klasse & Flex</li>
+          <li data-step="4">4. Samenvatting</li>
+          <li data-step="5">5. Voltooid</li>
+        </ol>
+      </nav>
+
+      <!-- Phase 1 -->
+      <section id="phase-1" class="phase">
+        <h2>Jouw gegevens</h2>
+        <div id="last-order" class="card hidden"></div>
+
+        <form id="form-1" autocomplete="on">
+          <label>
+            Aanspreektitel
+            <select id="title" required>
+              <option value="">-- Kies --</option>
+              <option value="Mevr.">Mevr.</option>
+              <option value="Dhr.">Dhr.</option>
+              <option value="—">—</option>
+            </select>
+          </label>
+
+          <label>
+            Voornaam
+            <input id="firstName" type="text" minlength="2" required />
+          </label>
+
+          <label>
+            Familienaam
+            <input id="lastName" type="text" minlength="2" required />
+          </label>
+        </form>
+
+        <div class="buttons">
+          <button id="next-1" class="primary" disabled>Volgende →</button>
+        </div>
+      </section>
+
+      <!-- Phase 2 -->
+      <section id="phase-2" class="phase hidden">
+        <h2>Bestemming & reisdatum</h2>
+        <form id="form-2">
+          <label>
+            Vertrek: <strong>Brugge</strong>
+          </label>
+
+          <label>
+            Bestemming
+            <select id="destination" required></select>
+          </label>
+
+          <label>
+            Reisdatum
+            <input id="travelDate" type="date" required />
+          </label>
+        </form>
+
+        <div class="buttons">
+          <button id="back-2">← Terug</button>
+          <button id="next-2" class="primary" disabled>Volgende →</button>
+        </div>
+      </section>
+
+      <!-- Phase 3 -->
+      <section id="phase-3" class="phase hidden">
+        <h2>Klasse & Flexibel tarief</h2>
+
+        <form id="form-3">
+          <label>
+            Klasse
+            <select id="travelClass" required>
+              <option value="">-- Kies --</option>
+              <option value="2">Tweede klas</option>
+              <option value="1">Eerste klas</option>
+            </select>
+          </label>
+
+          <label class="checkbox">
+            <input id="flexFare" type="checkbox" />
+            Flexibel terugbetaalbaar ticket
+          </label>
+        </form>
+
+        <div class="price-live">
+          Huidige prijs: <span id="livePrice">—</span>
+        </div>
+
+        <div class="buttons">
+          <button id="back-3">← Terug</button>
+          <button id="next-3" class="primary" disabled>Volgende →</button>
+        </div>
+      </section>
+
+      <!-- Phase 4 -->
+      <section id="phase-4" class="phase hidden">
+        <h2>Samenvatting</h2>
+        <div id="summary" class="card"></div>
+
+        <div class="buttons">
+          <button id="back-4">← Terug</button>
+          <button id="confirm" class="primary">Bestelling bevestigen</button>
+        </div>
+      </section>
+
+      <!-- Phase 5 -->
+      <section id="phase-5" class="phase hidden">
+        <h2>Bedankt! 🎉</h2>
+        <p>Je bestelling is voltooid. Hieronder vind je een samenvatting.</p>
+        <div id="done" class="card"></div>
+
+        <div class="buttons">
+          <button id="restart" class="primary">Nieuwe bestelling starten</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- IMPORTANT: provided data.js first, your code second -->
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

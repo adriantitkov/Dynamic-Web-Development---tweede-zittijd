@@ -1,0 +1,51 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7fb; color: #1e1e1e; }
+.container { max-width: 880px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1rem; }
+h2 { margin: 0.25rem 0 0.75rem; }
+
+.phase.hidden { display: none; }
+
+label { display: block; margin: 0.75rem 0; font-weight: 600; }
+input, select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d0d4dd;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 400;
+}
+.checkbox { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; }
+.checkbox input { width: auto; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e4ec;
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+
+#progress ol {
+  list-style: none; padding: 0; margin: 0 0 1rem;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem;
+}
+#progress li {
+  text-align: center; font-size: 0.9rem; padding: 0.5rem;
+  border: 1px dashed #cfd6e6; border-radius: 10px; background: #fff;
+  opacity: 0.6;
+}
+#progress li.active { border-style: solid; opacity: 1; }
+
+.price-live { margin-top: 0.5rem; font-weight: 700; }
+#livePrice { font-variant-numeric: tabular-nums; }
+
+.buttons { display: flex; gap: 0.5rem; margin-top: 1rem; }
+button {
+  padding: 0.6rem 1rem; border: 1px solid #b9c0ce; border-radius: 10px; background: #fff; cursor: pointer;
+}
+button.primary { background: #1769ff; border-color: #1769ff; color: #fff; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.hidden { display: none; }
